@@ -1,0 +1,42 @@
+{
+  "name": "Mohammad Otaqi",
+  "tagline": "Software Engineer · fintech by day, my own apps by night · Amman",
+  "lanes": [
+    {
+      "key": "live",
+      "label": "LIVE",
+      "items": [
+        {"name": "Sudur", "what": "Quran memorisation with AI recitation grading. Google Play + App Store."},
+        {"name": "n0tmot.com", "what": "MOT on the web: servers, channels, LiveKit voice and video."}
+      ]
+    },
+    {
+      "key": "testing",
+      "label": "IN TESTING",
+      "items": [
+        {"name": "Owzy", "what": "Spending, split bills, who owes who."},
+        {"name": "Wird", "what": "Locks apps at each adhan until you pray."},
+        {"name": "MOT app", "what": "Gamer LFG and chat. Play internal testing."},
+        {"name": "Word Oasis · Mundass · Midad · Jabeen · Laffa", "what": "Five Arabic-first games in Play closed testing.", "count": 5}
+      ]
+    },
+    {
+      "key": "building",
+      "label": "BUILDING",
+      "items": [
+        {"name": "Mabsim", "what": "Clinic SaaS: booking, records, JoFotara e-invoicing."},
+        {"name": "Wared", "what": "Inventory SaaS for distributors, schema-per-tenant."},
+        {"name": "ShieldKin", "what": "Family-safety wristband, ring and app."},
+        {"name": "Ameno", "what": "Family reminders and plans with friends."},
+        {"name": "Eishha · Shawarma Street · Teta's Stall · Hadaf", "what": "Four games in development.", "count": 4}
+      ]
+    }
+  ],
+  "zagtrader": [
+    {"name": "Swift Suite", "what": "ISO 15022 settlement platform and its public API", "proof": "55 API OPERATIONS"},
+    {"name": "ZT-AMTP", "what": "AI-driven test-automation platform", "proof": "PASS RATE 41% → 67.7%"},
+    {"name": "FixPortal", "what": "FIX-protocol administration portal", "proof": "170+ TESTS"},
+    {"name": "ZagKeyGenWeb", "what": "Cryptographic, hardware-bound licensing", "proof": "IN PRODUCTION"},
+    {"name": "Exchange connectors", "what": "Crypto.com, AIX, BVB, CoinMENA, CMC, OKX, IDC", "proof": "7 INTEGRATIONS"}
+  ]
+}
