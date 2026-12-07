@@ -1,20 +1,13 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-dark.svg" />
-  <source media="(max-width: 600px)" srcset="assets/hero-narrow-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-  <img src="assets/hero-light.svg" width="100%" alt="Mohammad Otaqi: Software Engineer, fintech by day, my own apps by night, Amman" />
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/street-narrow-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/street-narrow-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/street-dark.svg" />
+  <img src="assets/street-light.svg" width="100%" alt="Mohammad Otaqi, Software Engineer in Amman. An illustrated street where each of my apps is a shop. Open for business (live): Sudur, n0tmot.com. Soft-opening (in testing): Owzy, Wird, MOT app, and five games: Word Oasis, Mundass, Midad, Jabeen, Laffa. Under construction: Mabsim, Wared, ShieldKin, Ameno, and four games: Eishha, Shawarma Street, Teta's Stall, Hadaf." />
 </picture>
 
 [Portfolio](https://mohammadotaqi.com/) · [LinkedIn](https://jo.linkedin.com/in/mohammad-otaqi-ba5a17257) · [Email](mailto:otaqi.mohammad11@gmail.com) · [sudur.app](https://sudur.app) · [n0tmot.com](https://n0tmot.com)
 
-By day I build capital-markets infrastructure at **ZagTrader**. By night I ship my own products, mostly Arabic-first, from an empty repo to the store. This board is where each one stands today.
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/board-narrow-dark.svg" />
-  <source media="(max-width: 600px)" srcset="assets/board-narrow-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg" />
-  <img src="assets/board-light.svg" width="100%" alt="Release board. Live: Sudur, n0tmot.com. In testing: Owzy, Wird, MOT app, five games. Building: Mabsim, Wared, ShieldKin, Ameno, four games." />
-</picture>
+By day I build capital-markets infrastructure at **ZagTrader**. By night I ship my own products, mostly Arabic-first, from an empty repo to the store. Each one is a shop on the street above: open means live, a "soon" note means in testing, scaffolding means still being built.
 
 ## At ZagTrader
 
