@@ -53,10 +53,6 @@ class BuildProfileTest(unittest.TestCase):
             if name.endswith("narrow"):
                 self.assertIn('viewBox="0 0 420 ', render(self.data, "light"))
 
-    def test_theme_accents(self):
-        self.assertIn("#00F2FE", bp.render_hero(self.data, "dark"))
-        self.assertIn("#0E7490", bp.render_hero(self.data, "light"))
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_theme_colours(self):
+        self.assertIn("#94A3B8", bp.render_zag(self.data, "dark"))
+        self.assertIn("#57606A", bp.render_zag(self.data, "light"))
