@@ -1,4 +1,6 @@
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/hero-narrow-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <img src="assets/hero-light.svg" width="100%" alt="Mohammad Otaqi: Software Engineer, fintech by day, my own apps by night, Amman" />
 </picture>
@@ -8,6 +10,8 @@
 By day I build capital-markets infrastructure at **ZagTrader**. By night I ship my own products, mostly Arabic-first, from an empty repo to the store. This board is where each one stands today.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/board-narrow-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/board-narrow-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg" />
   <img src="assets/board-light.svg" width="100%" alt="Release board. Live: Sudur, n0tmot.com. In testing: Owzy, Wird, MOT app, five games. Building: Mabsim, Wared, ShieldKin, Ameno, four games." />
 </picture>
@@ -15,6 +19,8 @@ By day I build capital-markets infrastructure at **ZagTrader**. By night I ship 
 ## At ZagTrader
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zag-narrow-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/zag-narrow-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/zag-dark.svg" />
   <img src="assets/zag-light.svg" width="100%" alt="ZagTrader systems: Swift Suite, ZT-AMTP, FixPortal, ZagKeyGenWeb, exchange connectors" />
 </picture>
@@ -24,6 +30,8 @@ By day I build capital-markets infrastructure at **ZagTrader**. By night I ship 
 ## Activity
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stats-narrow-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/stats-narrow-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
   <img src="assets/stats-light.svg" width="100%" alt="Contribution activity over the last year" />
 </picture>

@@ -100,7 +100,9 @@ THEMES = {
 }
 
 
-def build(days, total, theme):
+def build(days, total, theme, narrow=False):
+    """narrow=True: 420-wide phone variant, last 26 weeks, tiles in a 2x2 grid.
+    Totals and streaks always cover the full year."""
     t = THEMES[theme]
     levels = t["levels"]
     weeks = {}
@@ -111,10 +113,15 @@ def build(days, total, theme):
     cur, longest = streaks(days)
     active = sum(1 for d in days if d["count"] > 0)
 
-    W, H = 836, 268
-    CELL, GAP = 11.5, 3.3
+    if narrow:
+        week_keys = week_keys[-26:]
+        W, CELL, GAP, per_row = 420, 12.6, 3.5, 2
+    else:
+        W, CELL, GAP, per_row = 836, 11.5, 3.3, 4
     step = CELL + GAP
-    gy = 122
+    gy = 122 + (84 if narrow else 0)
+    H = round(gy + 7 * step + 42)
+    shown = [d for wk in week_keys for d in weeks[wk]]
 
     tiles = [
         (f"{total:,}", "CONTRIBUTIONS / YEAR", t["accent"]),
@@ -122,12 +129,12 @@ def build(days, total, theme):
         (f"{longest}", "LONGEST STREAK (DAYS)", t["text"]),
         (f"{active}", "ACTIVE DAYS / YEAR", t["text"]),
     ]
-    tw = W / len(tiles)
+    tw = W / per_row
     tile_svg = []
     for i, (val, label, col) in enumerate(tiles):
-        x = i * tw
+        x, ty = (i % per_row) * tw, (i // per_row) * 84
         tile_svg.append(
-            f'<g transform="translate({x:.1f} 0)" opacity="0">'
+            f'<g transform="translate({x:.1f} {ty})" opacity="0">'
             f'<animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="{0.1 + i * 0.12:.2f}s" fill="freeze"/>'
             f'<rect width="{tw - 16:.1f}" height="2" fill="{t["accent"] if i == 0 else t["border"]}"/>'
             f'<text x="0" y="44" font-family="{MONO}" font-size="30" font-weight="700" fill="{col}">{val}</text>'
@@ -168,8 +175,8 @@ def build(days, total, theme):
         f'<rect x="{legend_x + 40 + i * 15:.1f}" y="{H - 13}" width="11" height="11" rx="2.5" fill="{c}"/>'
         for i, c in enumerate(levels))
 
-    span = (f'{dt.date.fromisoformat(days[0]["date"]).strftime("%b %Y").upper()} &#8594; '
-            f'{dt.date.fromisoformat(days[-1]["date"]).strftime("%b %Y").upper()}')
+    span = (f'{dt.date.fromisoformat(shown[0]["date"]).strftime("%b %Y").upper()} &#8594; '
+            f'{dt.date.fromisoformat(shown[-1]["date"]).strftime("%b %Y").upper()}')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub activity: {total} contributions in the last year">
   <title>GitHub activity</title>
@@ -190,8 +197,9 @@ if __name__ == "__main__":
     days, total = parse(fetch(LOGIN))
     os.makedirs(ASSETS, exist_ok=True)
     for theme in THEMES:
-        out = os.path.join(ASSETS, f"stats-{theme}.svg")
-        svg = build(days, total, theme)
-        with open(out, "w", encoding="utf-8", newline="\n") as f:
-            f.write(svg)
-        print(f"wrote {out}: {len(days)} days, {total:,} contributions, {len(svg)} bytes")
+        for narrow in (False, True):
+            out = os.path.join(ASSETS, f"stats{'-narrow' if narrow else ''}-{theme}.svg")
+            svg = build(days, total, theme, narrow)
+            with open(out, "w", encoding="utf-8", newline="\n") as f:
+                f.write(svg)
+            print(f"wrote {out}: {len(days)} days, {total:,} contributions, {len(svg)} bytes")

@@ -31,6 +31,13 @@ class BuildStatsTest(unittest.TestCase):
             self.assertNotIn(dark, svg)
         self.assertIn("#0E7490", svg)
 
+    def test_narrow_variant(self):
+        for theme in bs.THEMES:
+            svg = bs.build(sample_days(), 1234, theme, narrow=True)
+            ET.fromstring(svg)
+            self.assertIn('viewBox="0 0 420 ', svg)
+            self.assertIn("1,234", svg)
+
     def test_single_accent(self):
         svg = bs.build(sample_days(), 1234, "dark")
         for old in ("#7C4DFF", "#34D399", "#FBBF24"):

@@ -23,7 +23,7 @@ class BuildProfileTest(unittest.TestCase):
 
     def test_every_svg_parses_and_is_safe(self):
         for theme in bp.THEMES:
-            for render in (bp.render_hero, bp.render_board, bp.render_zag):
+            for _, render in bp.RENDERS:
                 svg = render(self.data, theme)
                 self.assertTrue(parses(svg))
                 self.assertNotIn("<script", svg)
@@ -45,8 +45,13 @@ class BuildProfileTest(unittest.TestCase):
                 "lanes": [{"key": "live", "label": "LIVE",
                            "items": [{"name": "Teta's & Co", "what": "<b>"}]}]}
         for theme in bp.THEMES:
-            self.assertTrue(parses(bp.render_board(data, theme)))
-            self.assertTrue(parses(bp.render_hero(data, theme)))
+            for _, render in bp.RENDERS:
+                self.assertTrue(parses(render(data, theme)))
+
+    def test_narrow_variants_are_phone_width(self):
+        for name, render in bp.RENDERS:
+            if name.endswith("narrow"):
+                self.assertIn('viewBox="0 0 420 ', render(self.data, "light"))
 
     def test_theme_accents(self):
         self.assertIn("#00F2FE", bp.render_hero(self.data, "dark"))
