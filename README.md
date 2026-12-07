@@ -28,6 +28,11 @@ By day I build capital-markets infrastructure at **ZagTrader**. By night I ship 
   <img src="assets/stats-light.svg" width="100%" alt="Contribution activity over the last year" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MohdOtaqi/MohdOtaqi/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/MohdOtaqi/MohdOtaqi/output/snake-light.svg" width="100%" alt="Snake eating my contribution graph" />
+</picture>
+
 <details>
 <summary><b>Stack &amp; tooling</b></summary>
 <br />

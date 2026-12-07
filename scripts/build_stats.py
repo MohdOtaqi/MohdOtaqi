@@ -132,6 +132,8 @@ def build(days, total, theme):
             f'<rect width="{tw - 16:.1f}" height="2" fill="{t["accent"] if i == 0 else t["border"]}"/>'
             f'<text x="0" y="44" font-family="{MONO}" font-size="30" font-weight="700" fill="{col}">{val}</text>'
             f'<text x="0" y="66" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{t["muted"]}">{label}</text>'
+            f'<circle cx="{tw - 26:.1f}" cy="30" r="3.5" fill="{t["accent"]}">'
+            f'<animate attributeName="opacity" values="1;0.2;1" dur="{2.0 + i * 0.3:.1f}s" repeatCount="indefinite"/></circle>'
             f'</g>')
 
     cells = []
@@ -139,8 +141,12 @@ def build(days, total, theme):
         inner = []
         for d in weeks[wk]:
             y = d["weekday"] * step
+            pulse = ''
+            if d["level"] == 4:
+                pulse = (f'<animate attributeName="opacity" values="1;0.55;1" dur="3.6s" '
+                         f'begin="{(col_i % 7) * 0.4:.1f}s" repeatCount="indefinite"/>')
             inner.append(f'<rect y="{y:.1f}" width="{CELL}" height="{CELL}" rx="2.5" '
-                         f'fill="{levels[d["level"]]}"/>')
+                         f'fill="{levels[d["level"]]}">{pulse}</rect>')
         cells.append(
             f'<g transform="translate({col_i * step:.1f} 0)" opacity="0">'
             f'<animate attributeName="opacity" from="0" to="1" dur="0.45s" '
