@@ -164,7 +164,7 @@ def build(days, total, theme, narrow=False):
     for col_i, wk in enumerate(week_keys):
         d = dt.date.fromisoformat(weeks[wk][0]["date"])
         key = (d.year, d.month)
-        if d.day <= 7 and key not in seen:
+        if d.day <= 7 and key not in seen and col_i * step + 26 <= W:
             seen.add(key)
             months.append(
                 f'<text x="{col_i * step:.1f}" y="-8" font-family="{MONO}" font-size="10.5" '

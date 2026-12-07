@@ -205,10 +205,10 @@ def render_board_narrow(data, theme, today=None):
             if ii < len(lane["items"]) - 1:
                 parts.append(f'<rect x="0" y="{y + 2}" width="{NW}" height="1" fill="{t["border"]}"/>')
             y += 30
-        y += 14
+        y -= 4
     c = counts(data)
     label = f'Release board: {c.get("live", 0)} live, {c.get("testing", 0)} in testing, {c.get("building", 0)} building'
-    return _svg(y - 40, label, "\n".join(parts), NW)
+    return _svg(y - 22, label, "\n".join(parts), NW)
 
 
 def render_zag_narrow(data, theme):
@@ -222,7 +222,7 @@ def render_zag_narrow(data, theme):
              f'<text x="{NW}" y="{y + 28}" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" '
              f'letter-spacing="1" fill="{t["steel"]}">{esc(r["proof"])}</text>']
         y += 28
-        for line in wrap(r["what"], 46, lists=False):
+        for line in wrap(r["what"], 40, lists=False):
             y += 22
             g.append(f'<text x="0" y="{y}" font-family="{SANS}" font-size="16" fill="{t["muted"]}">{esc(line)}</text>')
         g.append('</g>')
