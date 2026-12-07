@@ -35,6 +35,11 @@ class BuildProfileTest(unittest.TestCase):
         for line in lines:
             self.assertLessEqual(len(line), 22)
 
+    def test_wrap_keeps_list_entries_whole(self):
+        lines = bp.wrap("Eishha · Shawarma Street · Teta's Stall · Hadaf", 22)
+        self.assertEqual(lines, ["Eishha ·", "Shawarma Street ·", "Teta's Stall · Hadaf"])
+        self.assertEqual(bp.wrap("Locks apps at each adhan", 12), ["Locks apps", "at each", "adhan"])
+
     def test_special_characters_are_escaped(self):
         data = {"name": "A & B", "tagline": "x", "zagtrader": [],
                 "lanes": [{"key": "live", "label": "LIVE",

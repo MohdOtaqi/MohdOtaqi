@@ -35,19 +35,22 @@ def counts(data):
 
 
 def wrap(text, max_chars):
+    """Greedy wrap. A " · " list breaks only between entries, so a name like
+    "Shawarma Street" stays whole; the separator ends the line it follows."""
+    sep = " · " if " · " in text else " "
+    tokens = text.split(sep)
     lines, cur = [], ""
-    for word in text.split(" "):
-        trial = f"{cur} {word}" if cur else word
+    for i, tok in enumerate(tokens):
+        tail = "" if i == len(tokens) - 1 else sep.rstrip()
+        trial = f"{cur}{' ' if sep == ' · ' else sep}{tok}{tail}" if cur else f"{tok}{tail}"
         if len(trial) <= max_chars or not cur:
             cur = trial
         else:
             lines.append(cur)
-            cur = word
+            cur = f"{tok}{tail}"
     if cur:
         lines.append(cur)
-    # never end a line on a lone separator
-    lines = [line[2:] if line.startswith("· ") else line for line in lines]
-    return [line[:-2] if line.endswith(" ·") else line for line in lines]
+    return lines
 
 
 def esc(s):
