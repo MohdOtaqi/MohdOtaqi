@@ -2,14 +2,16 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/street-narrow-dark.svg" />
   <source media="(max-width: 600px)" srcset="assets/street-narrow-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/street-dark.svg" />
-  <img src="assets/street-light.svg" width="100%" alt="Mohammad Otaqi, Software Engineer in Amman. An illustrated street where each of my apps is a shop. Open for business (live): Sudur, n0tmot.com. Soft-opening (in testing): Owzy, Wird, MOT app, and five games: Word Oasis, Mundass, Midad, Jabeen, Laffa. Under construction: Mabsim, Wared, ShieldKin, Ameno, and four games: Eishha, Shawarma Street, Teta's Stall, Hadaf." />
+  <img src="assets/street-light.svg" width="100%" alt="Mohammad Otaqi, AI Engineer at Samsung in Amman. An illustrated street where each of my apps is a shop. Open for business (live): Sudur, n0tmot.com. Soft-opening (in testing): Owzy, Wird, MOT app, and five games: Word Oasis, Mundass, Midad, Jabeen, Laffa. Under construction: Mabsim, Wared, ShieldKin, Ameno, and four games: Eishha, Shawarma Street, Teta's Stall, Hadaf." />
 </picture>
 
 [Portfolio](https://mohammadotaqi.com/) · [LinkedIn](https://jo.linkedin.com/in/mohammad-otaqi-ba5a17257) · [Email](mailto:otaqi.mohammad11@gmail.com) · [sudur.app](https://sudur.app) · [n0tmot.com](https://n0tmot.com)
 
-By day I build capital-markets infrastructure at **ZagTrader**. By night I ship my own products, mostly Arabic-first, from an empty repo to the store. Each one is a shop on the street above: open means live, a "soon" note means in testing, scaffolding means still being built.
+By day I'm an AI Engineer at **Samsung**. By night I ship my own products, mostly Arabic-first, from an empty repo to the store. Each one is a shop on the street above: open means live, a "soon" note means in testing, scaffolding means still being built.
 
-## At ZagTrader
+## Previously at ZagTrader
+
+Software Engineer, Sep 2025 – Dec 2026. Capital-markets infrastructure:
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zag-narrow-dark.svg" />
